@@ -2,8 +2,6 @@ let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
 let navLinks = document.querySelectorAll('.navbar a');
 let sections = document.querySelectorAll('section[id]');
-let contactForm = document.querySelector('#contact-form');
-let formStatus = document.querySelector('#form-status');
 
 menuIcon.onclick = () => {
     let isOpen = navbar.classList.toggle('active');
@@ -43,16 +41,4 @@ window.addEventListener('resize', () => {
         menuIcon.setAttribute('aria-expanded', 'false');
         menuIcon.setAttribute('aria-label', 'Open navigation');
     }
-});
-
-contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-    }
-
-    formStatus.textContent =
-        "This form can't send messages yet. Please use the LinkedIn link to contact me directly.";
 });
