@@ -52,6 +52,15 @@ body {
   display: none;
 }
 
+.menu-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+}
+
 .navbar a {
   font-size: 1.8rem;
   color: var(--text-color);
@@ -68,8 +77,18 @@ body {
   color: var(--main-color);
   border-radius: 8px;
 }
+
+.navbar a.active {
+  color: var(--main-color);
+  border-bottom-color: var(--main-color);
+}
+
+section[id] {
+  scroll-margin-top: 85px;
+}
 .logo {
   position: relative;
+  left: -2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,6 +179,25 @@ section {
   font-weight: 500;
   line-height: 1.8;
 }
+
+.primary-btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 1.2rem 2.4rem;
+  border: 2px solid var(--main-color);
+  border-radius: 999px;
+  color: var(--main-color);
+  font-size: 1.6rem;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  background: var(--main-color);
+  color: #080808;
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+}
 .home-img {
   display: flex;
   justify-content: center;
@@ -226,7 +264,9 @@ section {
 .home-content span,
 .about-content span,
 .skill-info h4,
-.skills span {
+.skills span,
+.projects .heading,
+.contact .heading {
   background: linear-gradient(90deg,
       #00f5ff,
       #5eead4,
@@ -425,24 +465,177 @@ section {
   margin-bottom: 3rem;
   color: var(--text-color);
 }
-.contact form{
-  display: flex;
+.contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 5rem;
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: 5rem;
+  border: 1px solid rgba(0, 245, 255, 0.16);
+  border-radius: var(--border-radius-2xl);
+  background:
+    radial-gradient(ellipse at top left, rgba(10, 189, 199, 0.1), transparent 55%),
+    linear-gradient(145deg, #161a1c, #101012);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.contact-icon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
-  margin: 5rem 0;
-  text-align: center;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 3rem;
+  border: 1px solid rgba(10, 189, 199, 0.3);
+  border-radius: 1.8rem;
+  background: rgba(10, 189, 199, 0.08);
+  color: var(--sec-main-color);
+  font-size: 3rem;
 }
-.contact form .input-box input,.contact form textarea{
+
+.contact-intro .contact-eyebrow {
+  margin-bottom: 1.5rem;
+  color: var(--sec-main-color);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.2rem;
+}
+
+.contact-intro h3 {
+  margin-bottom: 2rem;
+  font-size: clamp(3rem, 3vw, 4.2rem);
+  line-height: 1.2;
+}
+
+.contact-intro p {
+  color: #b5b5b5;
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 1rem 0;
+  color: var(--sec-main-color);
+  font-size: 1.4rem;
+}
+
+.contact-link i {
+  font-size: 2rem;
+}
+
+.contact-link:hover {
+  color: var(--main-color);
+}
+
+.contact form {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.contact-field label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #d4d4d4;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.contact-field input,
+.contact-field textarea {
   width: 100%;
-  padding: 2.5rem;
-  font-size: 1.8rem;
+  min-width: 0;
+  padding: 1.4rem 1.6rem;
+  font-size: 1.4rem;
   color: var(--text-color);
-  background-color:var(--bg-color);
-  border-radius: 2rem;
-  border: 2px solid var(--sec-main-color);
-  margin: 1.5rem 0;
-  resize: none;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field textarea {
+  display: block;
+  min-height: 13rem;
+  resize: vertical;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: #888;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  outline: none;
+  border-color: var(--sec-main-color);
+  box-shadow: 0 0 0 3px rgba(10, 189, 199, 0.12);
+}
+
+.contact-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 1.2rem;
+  font-size: 1.4rem;
+}
+
+.contact-actions .btn i {
+  font-size: 2rem;
+}
+
+.contact-actions p {
+  margin-top: 1.2rem;
+  color: #999;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.contact-link:focus-visible,
+.contact-actions .btn:focus-visible {
+  outline: 2px solid var(--sec-main-color);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact {
+    padding: 8rem 6%;
+  }
+  .contact-card {
+    padding: 2.4rem;
+    border-radius: 2.4rem;
+  }
+  .contact-fields {
+    grid-template-columns: 1fr;
+  }
+  .contact-actions .btn {
+    width: 100%;
+  }
+}
+.footer {
+  border-top: 1px solid rgba(0, 245, 255, 0.3);
+  padding: 2rem 0 3rem;
 }
 .footer .social-icons{
   text-align: center;
@@ -453,10 +646,39 @@ section {
   font-size: 16px;
 }
 .btn{
-  padding: 3px;
+  padding: 1.2rem 2.4rem;
   background-color: var(--sec-main-color);
-  border-radius: 12%;
-  font-size: x-large;
+  border: 0;
+  border-radius: 999px;
+  color: #080808;
+  font-size: 1.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(10, 189, 199, 0.4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.form-status {
+  min-height: 2.4rem;
+  margin-top: 1rem;
+  color: var(--main-color);
+  font-size: 1.5rem;
 }
 
 @media(max-width:1285px){
@@ -473,7 +695,7 @@ section {
     border-bottom-left-radius: 2rem;
     border-left: 2px solid var(--main-color);
     display: none;
-    border-bottom: 2xp solid var(--sec-main-color);
+    border-bottom: 2px solid var(--sec-main-color);
   }
   .navbar a{
     display: block;
@@ -509,8 +731,5 @@ section {
   }
   .about img{
     width: 52vw;
-  }
-  .contact form{
-    flex-direction: column;
   }
 }
