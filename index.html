@@ -4,12 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio Website</title>
+  <meta name="description"
+    content="Pramish Marasini's portfolio — developer, programmer, and technology enthusiast." />
+  <meta name="theme-color" content="#171616" />
+  <title>Pramish Marasini | Developer Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Lilex:ital,wght@0,100..700;1,100..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Lilex:ital,wght@0,100..700;1,100..700&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
 </head>
@@ -19,112 +22,174 @@
     <a href="#home" class="logo">
       <img src="images/3.png" alt="Logo" class="logo-img">
     </a>
-    <i class="bx bx-menu" id="menu-icon"></i>
+    <button class="menu-toggle" id="menu-icon" type="button" aria-label="Open navigation" aria-expanded="false">
+      <i class="bx bx-menu"></i>
+    </button>
     <nav class="navbar">
       <a href="#home">Home</a>
-      <a href="#home">About</a>
-      <a href="#home">Skills</a>
-      <a href="#home">Projects</a>
-      <a href="#home">Contact</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
   <section class="home" id="home">
     <div class="home-content">
-      <h1>Hi,Its <span>Pramish</span></h1>
-      <h3>i'm a <span>Developer</span>
+      <h1>Hi, I'm <span>Pramish</span></h1>
+      <h3>I'm a <span>Developer</span>
       </h3>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed soluta reprehenderit illo in. Eveniet odit,
-        repellat voluptatibus, rerum a saepe iure, dolores reprehenderit quia ipsum laborum fugiat. Impedit, dicta
-        molestias!
+      <p>I enjoy turning ideas into clean, practical digital experiences. I'm constantly learning,
+        building, and improving my skills across software development and problem-solving.
       </p>
       <div class="social-icons">
-        <a href="https://github.com/Pramish747" target="_blank">
+        <a href="https://github.com/Pramish747" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <i class="bx bxl-github"> </i>
         </a>
-        <a href="https://www.linkedin.com/in/pramish-marasini-903524399/" target="_blank">
+        <a href="https://www.linkedin.com/in/pramish-marasini-903524399/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <i class="bx bxl-linkedin"> </i>
         </a>
-        <a href="https://www.instagram.com/arp_sim01/" target="_blank">
+        <a href="https://www.instagram.com/arp_sim01/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <i class="bx bxl-instagram"> </i>
         </a>
       </div>
+      <a class="primary-btn" href="#projects">View My Projects</a>
     </div>
     <div class="home-img">
-      <img src="images/Photo.png" alt="">
+      <img src="images/Photo.png" alt="Pramish Marasini">
     </div>
   </section>
   <section class="about" id="about">
     <div class="about-img">
-      <img src="images/about1.png" alt="">
+      <img src="images/about1.png" alt="About Pramish">
     </div>
     <div class="about-content">
       <h2>About <span>Me</span></h2>
-      <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Debitis provident aperiam quae ipsam commodi
-        nostrum cupiditate dignissimos dolore veritatis earum?</p>
+      <p>I'm a developer who likes learning how technology works and using that knowledge to build
+        useful, accessible projects. I bring curiosity, consistency, and attention to detail to every
+        challenge, whether I'm designing an interface or solving a programming problem.</p>
     </div>
   </section>
-  <section class="skills">
+  <section class="skills" id="skills">
     <h2 class="heading"><span>Skills</span></h2>
     <div class="skills-container">
       <div class="skill-box">
         <div class="skill-info">
+          <i class="bx bx-infinite" aria-hidden="true"></i>
+          <h4>DevOps</h4>
+          <p>Bringing development and operations together through automation, CI/CD, and reliable deployments.</p>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-info">
           <i class="bx bxl-python"></i>
           <h4>Python</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi, expedita!</p>
+          <p>Building scripts, solving problems, and developing strong programming fundamentals.</p>
         </div>
       </div>
       <div class="skill-box">
         <div class="skill-info">
           <i class="bx bx-code"></i>
           <h4>Frontend Development</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi, expedita!</p>
+          <p>Creating responsive interfaces with semantic HTML, modern CSS, and JavaScript.</p>
         </div>
       </div>
       <div class="skill-box">
         <div class="skill-info">
           <i class="bx bx-code-curly"></i>
           <h4>Backend Development</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi, expedita!</p>
+          <p>Learning server-side concepts, application logic, and data-driven features.</p>
         </div>
       </div>
       <div class="skill-box">
         <div class="skill-info">
           <i class="bx bxl-c-plus-plus"></i>
           <h4>C++</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi, expedita!</p>
+          <p>Developing algorithmic thinking and understanding software performance.</p>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-info">
+          <i class="bx bxl-docker" aria-hidden="true"></i>
+          <h4>Docker</h4>
+          <p>Containerizing applications for consistent development and deployment environments.</p>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-info">
+          <i class="bx bxl-kubernetes" aria-hidden="true"></i>
+          <h4>Kubernetes</h4>
+          <p>Orchestrating containers and managing application deployments, scaling, and services.</p>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-info">
+          <i class="bx bx-git-branch" aria-hidden="true"></i>
+          <h4>GitHub Actions</h4>
+          <p>Automating build, test, and deployment workflows with continuous integration and delivery.</p>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-info">
+          <i class="bx bx-terminal" aria-hidden="true"></i>
+          <h4>Linux</h4>
+          <p>Working with the command line, shell scripting, and system administration fundamentals.</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="projects">
+  <section class="projects" id="projects">
     <h2 class="heading"><span>Projects</span></h2>
     <div class="projects-container">
       <div class="project-box">
         <i class="bx bxl-github"></i>
+        <h4>Explore My Work</h4>
         <p>
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores libero nobis rerum, ut nostrum ipsam.
+          Browse my latest experiments, learning projects, and source code on GitHub.
         </p>
-        <a href="https://github.com/Pramish747" target="_blank">View on GitHub</a>
+        <a href="https://github.com/Pramish747" target="_blank" rel="noopener noreferrer">View on GitHub <i class="bx bx-link-external"></i></a>
       </div>
     </div>
   </section>
-  <section class="contact">
+  <section class="contact" id="contact">
     <h2 class="heading">Contact <span>Me</span></h2>
-    <form action="#">
-      <div class="input-group">
-        <div class="input-box">
-          <input type="text" placeholder="Full Name">
-          <input type="email" placeholder="name@gamil.com">
-        </div>
-        <div class="input-box">
-          <input type="text" placeholder="Subject">
-        </div>
+    <div class="contact-card">
+      <div class="contact-intro">
+        <div class="contact-icon"><i class="bx bx-conversation" aria-hidden="true"></i></div>
+        <p class="contact-eyebrow">GET IN TOUCH</p>
+        <h3>Let's build<br>something great.</h3>
+        <p>Have an idea, a question, or just want to say hello? Let's start a conversation.</p>
+        <a class="contact-link" href="https://www.linkedin.com/in/pramish-marasini-903524399/" target="_blank" rel="noopener noreferrer">
+          <i class="bx bxl-linkedin" aria-hidden="true"></i>
+          Connect on LinkedIn
+          <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
+        </a>
       </div>
-      <div class="input-group2">
-        <textarea name="" id="" placeholder="Message" cols="30" rows="10"></textarea>
-        <input type="submit" value="Send Message" class="btn">
-      </div>
-    </form>
+      <form id="contact-form">
+        <div class="contact-fields">
+          <div class="contact-field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="contact-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="What's on your mind?" required>
+        </div>
+        <div class="contact-field">
+          <label for="message">Message</label>
+          <textarea name="message" id="message" placeholder="Tell me a little about your idea..." rows="5" required></textarea>
+        </div>
+        <div class="contact-actions">
+          <button type="submit" class="btn">Send Message <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></button>
+          <p>Direct messages are available on LinkedIn. This form isn't connected to email yet.</p>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
   <footer class="footer">
     <div class="social-icons">
